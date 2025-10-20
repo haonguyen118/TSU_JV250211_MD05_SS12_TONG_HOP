@@ -38,7 +38,7 @@ public class OrderService implements IOrderService {
 
     @Override
     public Page<Order> findAll( Pageable pageable) {
-        return orderRepository.findAllById(pageable);
+        return orderRepository.findAll(pageable);
     }
 
     @Override

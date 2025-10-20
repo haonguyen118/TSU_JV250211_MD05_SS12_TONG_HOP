@@ -26,7 +26,7 @@ public class JwtProvider {
     public String getSubjectFromToken(String token) {
         return Jwts.parser()
                 .setSigningKey(SECRET_KEY)
-                .parseClaimsJwt(token)
+                .parseClaimsJws(token)
                 .getBody()
                 .getSubject();
     }
@@ -34,14 +34,14 @@ public class JwtProvider {
     public Date getExpirationDateFromToken(String token) {
         return Jwts.parser()
                 .setSigningKey(SECRET_KEY)
-                .parseClaimsJwt(token)
+                .parseClaimsJws(token)
                 .getBody()
                 .getExpiration();
     }
 
     public boolean validateToken(String token) {
         try{
-            Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJwt(token);
+            Jwts.parser().setSigningKey(SECRET_KEY).parseClaimsJws(token);
             return true;
         }catch (Exception e){
             log.error("Un Authentication {}", e.getMessage());

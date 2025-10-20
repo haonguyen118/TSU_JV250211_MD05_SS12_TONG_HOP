@@ -9,5 +9,5 @@ import ra.com.models.entity.Order;
 @Repository
 @Transactional
 public interface IOrderRepository extends JpaRepository<Order, Long> {
-    Page<Order> findAllById( Pageable pageable);
+//    Page<Order> findAll( Pageable pageable);
 }
