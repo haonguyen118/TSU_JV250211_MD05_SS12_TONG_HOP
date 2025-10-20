@@ -1,0 +1,35 @@
+spring:
+  application:
+    name:
+      TSU_JV250211_MD05_SS12_TONG_HOP_SPRING_BOOT
+  datasource:
+    url: jdbc:mysql://localhost:3306/md05_ss12?createDatabaseIfNotExist=true
+    username: root
+    password: Sanghao8488@
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+logging:
+  level:
+    root: info
+    org.springframework: warn
+    org.hibernate.sql: debug
+    org.hibernate.type: trace
+  file:
+    name: logs/app.log
+  pattern:
+    file: "%d{yyyy-mm-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{yyyy-mm-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  logback:
+    rolling policy:
+      max-history: 30
+      max-file-size: 10MB
+
